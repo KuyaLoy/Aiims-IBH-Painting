@@ -1,0 +1,85 @@
+/* ========== CRITICAL CSS ========== */
+/* Critical above-the-fold styles */
+/* This file compiles with Tailwind support (for @apply directives) */
+
+/* ========== DEFAULT STYLES (Used Everywhere) ========== */
+
+/* CSS Variables (Colors) */
+:root {
+  /* Brand Colors - Configure these to match your design */
+  --color-primary: #f0b819; /* Primary brand color */
+  --color-secondary: #023656; /* Secondary brand color */
+  --color-text: #000; /* Main text color */
+  --color-accent: #a24171; /* Accent/highlight color */
+
+  /* Container Padding - Responsive padding that scales with viewport */
+  --container-padding: clamp(1rem, 0.8786rem + 0.5178vw, 1.5rem);
+}
+
+/* Base Styles */
+body {
+  color: var(--color-text);
+  background: #ffffff;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+a:not(.logo) {
+  color: inherit;
+  transition: 0.3s ease-in-out;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Container Variants */
+.container {
+  width: 100%;
+  max-width: calc(
+    1420px + var(--container-padding)
+  ); /* Default container - standard width */
+  padding: 0 var(--container-padding);
+  margin: 0 auto;
+}
+
+.container-lg {
+  width: 100%;
+  max-width: 1280px; /* Large container */
+  padding: 0 var(--container-padding);
+  margin: 0 auto;
+}
+
+.container-xl {
+  width: 100%;
+  max-width: 1440px; /* Extra large container */
+  padding: 0 var(--container-padding);
+  margin: 0 auto;
+}
+
+.container-wide {
+  width: 100%;
+  max-width: 1600px; /* Wide container */
+  padding: 0 var(--container-padding);
+  margin: 0 auto;
+}
+
+.container-full {
+  width: 100%;
+  max-width: 100%; /* Full width - no max-width constraint */
+  padding: 0 var(--container-padding);
+  margin: 0 auto;
+}
+
+/* ========== CRITICAL ABOVE-THE-FOLD STYLES ========== */
+/* Add critical header/navigation/hero styles here */
+
+header {
+  /* Add critical header styles here */
+}

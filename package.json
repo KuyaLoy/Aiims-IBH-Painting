@@ -1,0 +1,39 @@
+{
+  "name": "boilerplate-final-tw",
+  "version": "1.0.0",
+  "description": "Boilerplate with Tailwind CSS and PostCSS",
+  "scripts": {
+    "dev": "node build.js --watch --dev",
+    "build": "node build.js --prod",
+    "build:watch": "node build.js --watch --prod",
+    "build:dev": "node build.js --dev"
+  },
+  "browsersync": {
+    "proxy": "http://localhost",
+    "port": 3000,
+    "ui": {
+      "port": 3001
+    }
+  },
+  "keywords": [
+    "tailwindcss",
+    "postcss",
+    "php",
+    "boilerplate"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "browser-sync": "^2.29.3",
+    "chokidar": "^3.6.0",
+    "cssnano": "^7.0.6",
+    "postcss": "^8.4.47",
+    "postcss-nested": "^6.2.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

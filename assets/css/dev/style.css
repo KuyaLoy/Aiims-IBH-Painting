@@ -1,0 +1,11 @@
+/* ========== TAILWIND CSS ========== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== IMPORTS ========== */
+@import "./reset.css";
+@import "./fonts.css";
+@import "./critical.css";
+@import "./responsive.css";
+@import "./custom.css";
