@@ -5,25 +5,3 @@
 
 /* Example custom components: */
 /* .my-custom-component { ... } */
-
-/* Font Utility Classes */
-.font-poppins {
-  font-family: "Poppins", sans-serif;
-}
-
-.font-coolvetica {
-  font-family: "Coolvetica", sans-serif;
-}
-.btn-group {
-  @apply flex items-center justify-center gap-5;
-}
-.btn {
-  @apply rounded-full py-3 lg:py-4  px-5 md:px-6 lg:px-8 max-w-full font-bold font-poppins text-base  md:text-lg lg:text-xl xl:text-2xl leading-6;
-
-  &.btn-primary {
-    @apply bg-secondary text-white;
-  }
-  &.btn-secondary {
-    @apply bg-primary text-accent;
-  }
-}

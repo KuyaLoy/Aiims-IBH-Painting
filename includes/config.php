@@ -41,7 +41,7 @@ $phone_number        = "1300 000 000";
 $href_phone_number   = "tel:1300000000";
 
 // Contact emails
-$emailcont        = "";
+$emailcont        = "info@ibhpainting.com.au";
 $href_emailcont   = "mailto:{$emailcont}";
 $admin_email      = '';
 

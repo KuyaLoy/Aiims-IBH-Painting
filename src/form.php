@@ -45,15 +45,18 @@ try {
   }
 
   // 3) Sanitize & assign form fields
-  $loan_option     = strip_tags(trim($_POST['loanOption']    ?? ''));
-  $amount          = strip_tags(trim($_POST['amount']        ?? ''));
+  $option_type     = strip_tags(trim($_POST['option_type']    ?? ''));
+  $services        = isset($_POST['services']) && is_array($_POST['services']) 
+                      ? array_map('strip_tags', array_map('trim', $_POST['services'])) 
+                      : [];
   $full_name       = strip_tags(trim($_POST['full_name']     ?? ''));
   $contact_number  = preg_replace('/\D+/', '', trim($_POST['contact_number'] ?? ''));
   $email_address   = filter_var(trim($_POST['email']         ?? ''), FILTER_SANITIZE_EMAIL);
-  $notes           = strip_tags(trim($_POST['notes'] ?? ''));
+  $postcode        = strip_tags(trim($_POST['postcode']       ?? ''));
+  $message         = strip_tags(trim($_POST['message'] ?? ''));
 
   // 4) Required checks
-  if (!$loan_option || !$amount || !$full_name || !$contact_number || !$email_address) {
+  if (!$option_type || !$full_name || !$contact_number || !$email_address || !$postcode) {
     throw new Exception('Please complete all required fields.');
   }
   if (!preg_match('/^0[2|3|4|7|8]\d{8}$/', $contact_number)) {
@@ -62,10 +65,11 @@ try {
   if (!filter_var($email_address, FILTER_VALIDATE_EMAIL)) {
     throw new Exception('Invalid email address.');
   }
+  $services_list = !empty($services) ? implode(', ', $services) : 'None selected';
 
   // 5) Build email
   $to       = $admin_email;
-  $subject  = "New Loan Request from $full_name";
+  $subject  = "New Quote Request from $full_name";
   $year     = date('Y');
   $logoUrl  = $baseUrl . '/assets/images/logo.png';
   $siteName = $site;
@@ -76,7 +80,7 @@ try {
   <body style="margin:0; padding:0; background-color:#f4f4f4;">
     <!-- Preheader Text -->
     <span style="display:none !important; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">
-      A new loan request has been submitted. See details below.
+      A new quote request has been submitted. See details below.
     </span>
 
     <!-- Outer Container -->
@@ -113,7 +117,7 @@ try {
                   <strong>Dear Team,</strong>
                 </p>
                 <p style="margin:0 0 20px 0; font-size:14px; line-height:1.5;">
-                  A new loan request has arrived. Below are the submitted details:
+                  A new quote request has arrived. Below are the submitted details:
                 </p>
               </td>
             </tr>
@@ -127,19 +131,19 @@ try {
                   <tr>
                     <td width="35%"
                       style="padding:10px; background-color:#fafafa; border:1px solid #dddddd; font-weight:bold;">
-                      Loan Type:
+                      Option Type:
                     </td>
                     <td style="padding:10px; background-color:#ffffff; border:1px solid #dddddd;">
-                      {$loan_option}
+                      {$option_type}
                     </td>
                   </tr>
 
                   <tr>
                     <td style="padding:10px; background-color:#fafafa; border:1px solid #dddddd; font-weight:bold;">
-                      Amount:
+                      Services Interested In:
                     </td>
                     <td style="padding:10px; background-color:#ffffff; border:1px solid #dddddd;">
-                      \${$amount}
+                      {$services_list}
                     </td>
                   </tr>
 
@@ -169,16 +173,25 @@ try {
                       {$contact_number}
                     </td>
                   </tr>
+
+                  <tr>
+                    <td style="padding:10px; background-color:#fafafa; border:1px solid #dddddd; font-weight:bold;">
+                      Postcode:
+                    </td>
+                    <td style="padding:10px; background-color:#ffffff; border:1px solid #dddddd;">
+                      {$postcode}
+                    </td>
+                  </tr>
 HTML;
 
-  if ($notes !== '') {
+  if ($message !== '') {
     $html .= <<<HTML
                   <tr>
                     <td style="padding:10px; background-color:#fafafa; border:1px solid #dddddd; font-weight:bold;">
-                      Notes:
+                      Message:
                     </td>
                     <td style="padding:10px; background-color:#ffffff; border:1px solid #dddddd;">
-                      {$notes}
+                      {$message}
                     </td>
                   </tr>
 HTML;
